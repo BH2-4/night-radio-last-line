@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>夜间电台的最后一句</title>
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<main class="wrap">
+<header class="mast"><div class="brand"><span class="pilot" aria-hidden="true"></span>FM 88.4　<span class="live">STANDBY</span></div><h1>夜间电台的最后一句</h1><div class="mast-right"><time id="clock">23:47</time><button class="sound" type="button" title="清空剪辑和来电记录" id="reset">重置</button><button class="sound" id="sound" type="button" aria-pressed="true">声效开</button></div></header>
+  
+  <div class="workbench">
+    <section class="deck" id="deck" aria-label="电台剪辑机">
+      <div class="deck-top"><div class="deck-name"><b>岬角电台</b> &nbsp; / &nbsp; 值班录音</div><div class="meter" id="tape-count">0 / 2 轨</div></div>
+      <div class="tapes" id="tapes" aria-label="三盘原始录音"></div>
+      <div class="rails" id="rails" role="group" aria-label="播出顺序，左右方向键选择空轨"></div>
+      <div class="transport"><div class="transport-group"><button class="control" id="undo" type="button">↶ 撤销</button><button class="control" id="swap" type="button">⇄ 换序</button></div><button class="control primary" id="play" type="button" disabled>▶ 播出</button></div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">点磁带依次入带，也可以先点「后播」定下末句。</p>
+    </section>
+    <aside class="monitor" aria-label="电台监听与播出反馈">
+      <div class="monitor-top"><h2>雨夜 · 候船厅</h2><span id="monitor-code">CH 01 · STANDBY</span></div>
+      <div class="idle" id="idle">
+        <div class="machine-art" aria-hidden="true"></div>
+        <p class="idle-copy"><strong id="shift-title">今晚是乔最后一次值夜班。</strong><br><span id="shift">离关台还剩十三分钟。父亲在北岸等船，电话却打不通。乔手里有三盘带子，只够再播两句。</span></p>
+        <div class="stage" aria-live="polite">“要是爸听见了，他会往哪边走？”</div>
+      </div>
+      <section class="ending" id="ending" aria-live="polite" aria-labelledby="ending-title">
+        <div class="end-meta"><span>刚才的播出 &nbsp; / &nbsp; <b id="end-order"></b></span><span id="air-time"></span></div>
+        <h3 id="ending-title"></h3>
+        
+        <p class="acceptance" id="ending-acceptance"></p>
+        <p class="response" id="ending-response"></p>
+        <div class="quotes" aria-label="主持人回读的原句" id="quotes"></div>
+        <p id="telephone" hidden></p>
+        <div class="ending-bottom"><button class="control" id="edit" type="button">回剪辑台</button><button id="answer" type="button" class="control">接听来电</button><span id="count"></span></div>
+      </section>
+    </aside>
+  </div>
+  
+</main>
+<script src="./data.js"></script>
+<script src="./studio.js"></script>
+<script src="./broadcast.js"></script>
+</body>
+</html>
